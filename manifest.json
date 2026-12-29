@@ -1,0 +1,7 @@
+{
+  "name": "MimesisInfection",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Infection game mode for MIMESIS: one random player is secretly the mimic and can copy the others, voice lines included. Pick it on the main menu.",
+  "dependencies": ["LavaGang-MelonLoader-0.7.3"]
+}

@@ -11,6 +11,6 @@ dll=src/Infection.Plugin/bin/Release/netstandard2.1/MimesisInfection.dll
 mono tools/ContractCheck/bin/Release/net472/ContractCheck.exe "$dll" "$managed" "$loader/net35"
 rm -rf dist && mkdir -p dist/package/Mods
 cp "$dll" dist/package/Mods/
-cp README.md dist/package/
+cp README.md manifest.json assets/icon.png dist/package/
 (cd dist/package && zip -qr ../MimesisInfection-0.1.0.zip .)
 echo "Built dist/MimesisInfection-0.1.0.zip"
