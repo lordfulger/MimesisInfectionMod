@@ -1,6 +1,6 @@
 # MIMESIS Infection: design
 
-Status: waiting for approval
+Status: approved 2026-12-29
 
 ## Why
 A hidden-role mode for friends playing MIMESIS. One player is secretly the
