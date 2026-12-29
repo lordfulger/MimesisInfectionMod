@@ -6,6 +6,7 @@
     <AssemblyName>Infection</AssemblyName>
     <RootNamespace>Infection.Plugin</RootNamespace>
     <Version>0.1.0</Version>
+    <Authors>Lordfulger</Authors>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
     <!-- Pass GamePath, or these two folders. -->

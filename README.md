@@ -3,7 +3,7 @@
 A hidden-role game mode. Shortly after the dungeon starts, one random player
 secretly becomes the mimic. Nobody else is told until the round is over.
 
-Built for MIMESIS **0.4.3** and MelonLoader **0.7.3**.
+By Lordfulger. Built for MIMESIS **0.4.3** and MelonLoader **0.7.3**.
 
 ## Install
 Everyone in the lobby needs the same version.
