@@ -208,14 +208,14 @@ namespace Infection.Plugin
             var voice = GameAccess.Voice;
             if (source == null || voice == null || !voice.TryGetSpeechEventArchiveBySteamID(speaker, out var archive))
             {
-                MelonLogger.Warning("[Infection] Could not play a voice line: no voice source or recordings.");
+                MelonLogger.Warning("[MimesisInfection] Could not play a voice line: no voice source or recordings.");
                 return;
             }
             var line = archive.GetSpeechEventPool().FirstOrDefault(e => e.Id == clipId);
             var clip = line == null ? null : VoiceManager.CreateAudioClip(line);
             if (clip == null)
             {
-                MelonLogger.Warning("[Infection] Could not play a voice line: this recording has not reached you.");
+                MelonLogger.Warning("[MimesisInfection] Could not play a voice line: this recording has not reached you.");
                 return;
             }
             if (source.TryGetComponent<AudioSourceFilterController>(out var filters))
@@ -257,7 +257,7 @@ namespace Infection.Plugin
                     try { bound = input.GetKeyBind(action); }
                     catch (NullReferenceException) { } // The game has no entry for this action.
                     if (bound == null || !bound.Split(',', ';', '/', ' ').Any(b => b.Equals(key.ToString(), StringComparison.OrdinalIgnoreCase))) continue;
-                    MelonLogger.Warning($"[Infection] The {key} key is also used by the game for {action}. Change it under Infection_Keys in UserData/MelonPreferences.cfg.");
+                    MelonLogger.Warning($"[MimesisInfection] The {key} key is also used by the game for {action}. Change it under Infection_Keys in UserData/MelonPreferences.cfg.");
                 }
         }
 

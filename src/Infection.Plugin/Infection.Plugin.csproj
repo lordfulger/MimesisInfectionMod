@@ -3,7 +3,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-    <AssemblyName>Infection</AssemblyName>
+    <AssemblyName>MimesisInfection</AssemblyName>
     <RootNamespace>Infection.Plugin</RootNamespace>
     <Version>0.1.0</Version>
     <Authors>Lordfulger</Authors>

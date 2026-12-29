@@ -1,11 +1,11 @@
 // Checks that everything the mod patches or reads privately still exists in the game.
 // Runs on Mono, like the game.
-// Usage: mono ContractCheck <Infection.dll> <game Managed folder> <MelonLoader net35 folder>
+// Usage: mono ContractCheck <MimesisInfection.dll> <game Managed folder> <MelonLoader net35 folder>
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 
-if (args.Length != 3) { Console.Error.WriteLine("Usage: ContractCheck <Infection.dll> <Managed> <MelonLoader net35>"); return 2; }
+if (args.Length != 3) { Console.Error.WriteLine("Usage: ContractCheck <MimesisInfection.dll> <Managed> <MelonLoader net35>"); return 2; }
 AppDomain.CurrentDomain.AssemblyResolve += (_, wanted) =>
 {
     foreach (var folder in new[] { args[2], args[1] })

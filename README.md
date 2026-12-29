@@ -1,6 +1,6 @@
-# Infection for MIMESIS
+# MimesisInfection
 
-A hidden-role game mode. Shortly after the dungeon starts, one random player
+A hidden-role game mode for MIMESIS. Shortly after the dungeon starts, one random player
 secretly becomes the mimic. Nobody else is told until the round is over.
 
 By Lordfulger. Built for MIMESIS **0.4.3** and MelonLoader **0.7.3**.
@@ -9,7 +9,9 @@ By Lordfulger. Built for MIMESIS **0.4.3** and MelonLoader **0.7.3**.
 Everyone in the lobby needs the same version.
 
 1. Install MelonLoader 0.7.3 for MIMESIS and start the game once.
-2. Copy `Mods/Infection.dll` into the `Mods` folder inside your MIMESIS folder.
+2. Copy `Mods/MimesisInfection.dll` into the `Mods` folder inside your MIMESIS folder.
+
+If you had the earlier `Infection.dll`, delete it. Don't keep both.
 
 ## Choose the game mode
 The main menu has a **MODE** button. Click it to switch between **NORMAL** and
@@ -55,7 +57,7 @@ Edit `UserData/MelonPreferences.cfg` while the game is closed.
 ## If something goes wrong
 - **"No mimic this round"** names the player who is missing the mod, or says
   there are too few players.
-- Otherwise look for `[Infection]` lines in `MelonLoader/Latest.log`.
+- Otherwise look for `[MimesisInfection]` lines in `MelonLoader/Latest.log`.
 - A key that the game also uses is reported there when you become the mimic.
 
 Voice lines stay in the game session. The mod does not save or upload them.
