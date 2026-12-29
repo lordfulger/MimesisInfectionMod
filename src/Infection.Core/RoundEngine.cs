@@ -124,6 +124,28 @@ namespace Infection.Core
             return AfterLoss(now, player, Outcome.MimicLeft);
         }
 
+        /// <summary>Someone came back after losing their connection.</summary>
+        public IReadOnlyList<RoundEvent> PlayerJoined(double now, ulong player)
+        {
+            if (_phase != Phase.Idle)
+            {
+                _connected.Add(player);
+                _alive.Add(player);
+            }
+            return ExpireDisguise(now);
+        }
+
+        public bool IsActive => _phase == Phase.Active;
+
+        public bool IsPickDue(double now) => _phase == Phase.Waiting && now >= _pickAt;
+
+        /// <summary>Drops the round without a result.</summary>
+        public void Cancel()
+        {
+            _phase = Phase.Idle;
+            IsDisguised = false;
+        }
+
         /// <param name="aboard">Everyone on the tram as it leaves. The dead do not count.</param>
         public IReadOnlyList<RoundEvent> TramDeparted(double now, IEnumerable<ulong> aboard)
         {

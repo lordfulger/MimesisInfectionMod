@@ -189,4 +189,38 @@ public class RoundEngineTests
         Assert.Empty(e.TramDeparted(10, new ulong[] { 1, 2, 3 }));
         Assert.Empty(e.Tick(60));
     }
+
+    [Fact]
+    public void A_reconnected_survivor_counts_again()
+    {
+        var e = Active();
+        e.PlayerLeft(40, 2);
+        e.PlayerJoined(45, 2);
+        e.PlayerDied(50, 3);
+        Assert.Empty(e.PlayerDied(51, 4));
+        Assert.IsType<DisguiseStarted>(e.RequestDisguise(52, 1, 2).Single());
+    }
+
+    [Fact]
+    public void Cancel_stops_a_waiting_round()
+    {
+        var e = new RoundEngine(new InfectionSettings(), _ => 0);
+        e.StartRound(0, new ulong[] { 1, 2, 3 });
+        Assert.False(e.IsPickDue(29));
+        Assert.True(e.IsPickDue(30));
+        e.Cancel();
+        Assert.False(e.IsPickDue(30));
+        Assert.Empty(e.Tick(31));
+    }
+
+    [Fact]
+    public void Cancel_stops_an_active_round_and_its_rules()
+    {
+        var e = Active();
+        e.RequestDisguise(40, 1, 2);
+        e.Cancel();
+        Assert.False(e.MonstersIgnore(1));
+        Assert.False(e.AllowsPlayerDamage(1, 2));
+        Assert.Empty(e.Tick(200));
+    }
 }

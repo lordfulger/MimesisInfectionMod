@@ -3,3 +3,4 @@ obj/
 Managed/
 lib/
 *.zip
+dist/

@@ -74,15 +74,25 @@ public matchmaking support.
 3. **Handle it only on the mimic's own machine.** Others would see nothing, so
    it does not work.
 
-## To verify against the game files, before building the rest
-1. A player's look can be swapped mid-round, including held items.
-2. Voice clips can be played on a living player's character.
-3. Whether players can hurt each other in dungeons, and where to allow it.
-4. Monster targeting can skip one player, and monster damage and grabs can be
-   told apart from other damage.
-5. Which events mark dungeon start, death, tram departure and round end.
+## Game mode choice (added at the owner's request)
+A main menu button switches between Normal and Infection. The host's choice
+decides for the lobby, is remembered, and is shown to everyone who has the mod.
+It starts as Normal, where the mod changes nothing about play. This replaces the
+on/off setting.
 
-If 1 fails, come back with approach 2 rather than switching silently.
+## Checked against game version 0.4.3
+1. **Look:** every player uses the same character model, so there is no look to
+   swap. A disguise is the copied name (seen by spectators), their voice, and
+   being ignored by monsters.
+2. **Voice:** live voices use the voice-chat audio source, which must not be
+   touched. Each player also has a spare voice source the game leaves unused.
+   Recorded lines play from that one.
+3. **Combat:** the host decides hits. The mod lets players hit players while a
+   round is active.
+4. **Monsters:** one host-side target check covers sight, attacks and grabs.
+   Monster damage, lingering effects and contamination from monsters all stop
+   short of killing the mimic. Contamination from the place itself can kill.
+5. **Round events:** the host reads the dungeon's own state each frame.
 
 ## Left to the builder
 Message transport, class layout, menu styling, exact text.
