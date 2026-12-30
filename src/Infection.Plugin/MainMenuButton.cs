@@ -21,7 +21,7 @@ namespace Infection.Plugin
             var model = menu.UE_UI_MenuTextButton_Settings;
             if (first == null || second == null || model == null)
             {
-                MelonLogger.Warning("[MimesisInfection] Main menu buttons not found. Set GameMode in UserData/MelonPreferences.cfg instead.");
+                MelonLogger.Warning("[Mimesis Infection] Main menu buttons not found. Set GameMode in UserData/MelonPreferences.cfg instead.");
                 return;
             }
             var parent = first.transform.parent;

@@ -64,7 +64,7 @@ namespace Infection.Plugin
             if (!lobby.IsValid()) return;
             var bytes = Encoding.UTF8.GetBytes(message.Encode());
             if (!SteamMatchmaking.SendLobbyChatMsg(lobby, bytes, bytes.Length))
-                MelonLogger.Warning($"[MimesisInfection] Steam did not accept a {message.Type} message.");
+                MelonLogger.Warning($"[Mimesis Infection] Steam did not accept a {message.Type} message.");
         }
 
         private static void OnMessage(LobbyChatMsg_t raw) => InfectionMod.Guard(() =>

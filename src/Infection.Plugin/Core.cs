@@ -1,7 +1,7 @@
 using System;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "MimesisInfection", Infection.Plugin.InfectionMod.VersionText, "Lordfulger")]
+[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "Mimesis Infection", Infection.Plugin.InfectionMod.VersionText, "Lordfulger")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace Infection.Plugin
@@ -39,7 +39,7 @@ namespace Infection.Plugin
             float now = UnityEngine.Time.realtimeSinceStartup;
             if (now < _nextErrorLog) return;
             _nextErrorLog = now + 5f;
-            MelonLogger.Error($"[MimesisInfection] {e}");
+            MelonLogger.Error($"[Mimesis Infection] {e}");
         }
     }
 }

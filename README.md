@@ -1,4 +1,4 @@
-# MimesisInfection
+# Mimesis Infection
 
 A hidden-role game mode for MIMESIS. Shortly after the dungeon starts, one random player
 secretly becomes the mimic. Nobody else is told until the round is over.
@@ -57,7 +57,7 @@ Edit `UserData/MelonPreferences.cfg` while the game is closed.
 ## If something goes wrong
 - **"No mimic this round"** names the player who is missing the mod, or says
   there are too few players.
-- Otherwise look for `[MimesisInfection]` lines in `MelonLoader/Latest.log`.
+- Otherwise look for `[Mimesis Infection]` lines in `MelonLoader/Latest.log`.
 - A key that the game also uses is reported there when you become the mimic.
 
 Voice lines stay in the game session. The mod does not save or upload them.

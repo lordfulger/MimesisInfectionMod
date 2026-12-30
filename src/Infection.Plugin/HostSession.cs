@@ -73,7 +73,7 @@ namespace Infection.Plugin
                 if (missing != 0)
                 {
                     Engine.Cancel();
-                    MelonLogger.Warning($"[MimesisInfection] Round skipped: {GameAccess.Name(missing)} does not have this version of the mod.");
+                    MelonLogger.Warning($"[Mimesis Infection] Round skipped: {GameAccess.Name(missing)} does not have this version of the mod.");
                     Send(MessageType.RoundSkipped, (ulong)SkipReason.MissingMod, missing);
                     return;
                 }
