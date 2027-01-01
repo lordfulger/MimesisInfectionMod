@@ -5,6 +5,8 @@ secretly becomes the mimic. Nobody else is told until the round is over.
 
 By Lordfulger. Built for MIMESIS **0.4.3** and MelonLoader **0.7.3**.
 
+**Comments and bug reports:** [open an issue on GitHub](https://github.com/lordfulger/MimesisInfectionMod/issues)
+
 ## Install
 Everyone in the lobby needs the same version.
 
@@ -59,5 +61,7 @@ Edit `UserData/MelonPreferences.cfg` while the game is closed.
   there are too few players.
 - Otherwise look for `[Mimesis Infection]` lines in `MelonLoader/Latest.log`.
 - A key that the game also uses is reported there when you become the mimic.
+
+Then [report it on GitHub](https://github.com/lordfulger/MimesisInfectionMod/issues). Say what happened and include those log lines.
 
 Voice lines stay in the game session. The mod does not save or upload them.

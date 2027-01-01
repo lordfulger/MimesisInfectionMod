@@ -1,7 +1,7 @@
 using System;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "Mimesis Infection", Infection.Plugin.InfectionMod.VersionText, "Lordfulger")]
+[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "Mimesis Infection", Infection.Plugin.InfectionMod.VersionText, "Lordfulger", "https://github.com/lordfulger/MimesisInfectionMod")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace Infection.Plugin
