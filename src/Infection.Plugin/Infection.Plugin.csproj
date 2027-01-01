@@ -5,7 +5,8 @@
     <Nullable>enable</Nullable>
     <AssemblyName>MimesisInfection</AssemblyName>
     <RootNamespace>Infection.Plugin</RootNamespace>
-    <Version>0.1.0</Version>
+    <!-- manifest.json is the only place the version is written. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../manifest.json')), '(?&lt;="version_number": ")[0-9.]+').Value)</Version>
     <Authors>Lordfulger</Authors>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <DebugType>none</DebugType>
@@ -32,4 +33,10 @@
     <Reference Include="Unity.TextMeshPro" HintPath="$(GameManagedPath)/Unity.TextMeshPro.dll" Private="false" />
     <Reference Include="UnityEngine.UI" HintPath="$(GameManagedPath)/UnityEngine.UI.dll" Private="false" />
   </ItemGroup>
+  <Target Name="WriteModVersion" BeforeTargets="CoreCompile">
+    <PropertyGroup><VersionFile>$(IntermediateOutputPath)ModVersion.g.cs</VersionFile></PropertyGroup>
+    <WriteLinesToFile File="$(VersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+      Lines="namespace Infection.Plugin { internal static class ModVersion { internal const string Text = &quot;$(Version)&quot;%3B } }" />
+    <ItemGroup><Compile Include="$(VersionFile)" /></ItemGroup>
+  </Target>
 </Project>

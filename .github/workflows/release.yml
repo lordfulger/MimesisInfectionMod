@@ -1,0 +1,46 @@
+# Publishes a GitHub release when main has a version in manifest.json that is not released yet.
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for a new version
+        id: check
+        run: |
+          version=$(jq -er .version_number manifest.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          released=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')
+          if grep -qxF "v$version" <<< "$released"; then
+            echo "Version $version is already released."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-dotnet@v4
+        if: steps.check.outputs.new == 'true'
+        with:
+          dotnet-version: 8.0.x
+      - name: Test the rules
+        if: steps.check.outputs.new == 'true'
+        run: dotnet test tests/Infection.Core.Tests
+      - name: Publish
+        if: steps.check.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          zip=$(./package.sh)
+          awk -v v="## $VERSION" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no section for $VERSION." >&2; exit 1; }
+          # Versions before 1.0 are marked as test versions.
+          early=(); [[ $VERSION == 0.* ]] && early=(--prerelease)
+          gh release create "v$VERSION" "$zip" --target "$GITHUB_SHA" --title "Mimesis Infection $VERSION" --notes-file notes.md "${early[@]}"

@@ -1,15 +1,13 @@
 using System;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "Mimesis Infection", Infection.Plugin.InfectionMod.VersionText, "Lordfulger", "https://github.com/lordfulger/MimesisInfectionMod")]
+[assembly: MelonInfo(typeof(Infection.Plugin.InfectionMod), "Mimesis Infection", Infection.Plugin.ModVersion.Text, "Lordfulger", "https://github.com/lordfulger/MimesisInfectionMod")]
 [assembly: MelonGame("ReLUGames", "MIMESIS")]
 
 namespace Infection.Plugin
 {
     public sealed class InfectionMod : MelonMod
     {
-        public const string VersionText = "0.1.0";
-
         /// <summary>Everyone in a lobby must have the same number. Raise it when messages or rules change.</summary>
         internal const ulong LobbyVersion = 1;
 
